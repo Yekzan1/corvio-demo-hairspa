@@ -22,7 +22,7 @@ export default function Header() {
   useEffect(() => {
     const onWelcome = (event: Event) => {
       const detail = (event as CustomEvent<{ open?: boolean }>).detail;
-      const modalOpen = Boolean(detail?.open);
+      const modalOpen = detail?.open === true;
       setWelcomeOpen(modalOpen);
       if (modalOpen) setOpen(false);
     };
