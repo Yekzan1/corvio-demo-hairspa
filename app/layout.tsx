@@ -4,6 +4,7 @@ import "./globals.css";
 import DisclaimerBanner from "./components/DisclaimerBanner";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import PageTransitionModal from "./components/PageTransitionModal";
 import RevealObserver from "./components/Reveal";
 
 const gildaDisplay = Gilda_Display({
@@ -34,6 +35,7 @@ export default function RootLayout({
     <html lang="fr" className={`${gildaDisplay.variable} ${jost.variable}`}>
       <body className="flex min-h-[100dvh] flex-col bg-foret">
         <DisclaimerBanner />
+        <PageTransitionModal />
         <Header />
         <main className="relative z-10 flex-1">{children}</main>
         <Footer />
