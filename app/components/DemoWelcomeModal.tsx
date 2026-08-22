@@ -103,10 +103,11 @@ export default function DemoWelcomeModal() {
         </button>
 
         <div className="px-6 pb-8 pt-8 text-center sm:px-10 sm:pb-9 sm:pt-10">
-          <div className="mx-auto flex h-[5.4rem] w-40 flex-col items-center justify-center rounded-full border border-dashed border-[#6b776e]/45 bg-[#ece5d8]/50 sm:h-24 sm:w-44">
-            <span className="font-display text-4xl leading-none text-foret">H</span>
-            <span className="mt-1 font-display text-xl tracking-[0.1em] text-foret">Hair Spa</span>
-          </div>
+          <div
+            role="img"
+            aria-label="Logo Hair Spa"
+            className="mx-auto h-24 w-24 rounded-full border border-[#c9a361]/70 bg-[#ece5d8] bg-[url('/hairspa/logo-hairspa.webp')] bg-[length:auto_170%] bg-center bg-no-repeat shadow-[0_6px_16px_rgba(88,64,24,0.12)] sm:h-28 sm:w-28"
+          />
 
           <div className="mt-5 inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#c99a84]/55 bg-[#efe4d8] px-4 py-1.5 font-body text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9b553f] sm:text-[10px]">
             <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a85b45]" />
