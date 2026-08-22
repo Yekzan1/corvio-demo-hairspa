@@ -24,9 +24,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -98,6 +95,7 @@ export default function Header() {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    onClick={() => setOpen(false)}
                     className={`block border-b border-[rgba(184,212,204,0.12)] py-4 font-display text-2xl tracking-wide ${
                       active ? "text-jade" : "text-blanc"
                     }`}
@@ -110,6 +108,7 @@ export default function Header() {
           </ul>
           <Link
             href="/rendez-vous"
+            onClick={() => setOpen(false)}
             className="mt-8 block rounded-full bg-jade px-6 py-4 text-center font-body text-sm font-medium uppercase tracking-[0.18em] text-foret"
           >
             Réserver ma séance
