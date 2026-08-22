@@ -72,7 +72,6 @@ export default function DemoWelcomeModal() {
           ×
         </button>
 
-        <p className="font-display text-2xl font-black uppercase tracking-tight text-[#c9a361]">Hair Spa</p>
         <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[.22em] text-[#f6f1e7]/60">Head Spa · Soins capillaires · Villefranche-sur-Saône</p>
         <p className="mx-auto mt-6 inline-flex rounded-full border border-[#c9a361]/50 px-4 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[.18em] text-[#d8bd7e]">Démonstration non contractuelle</p>
 
