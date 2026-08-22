@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   title:
     "Hair Spa — Head spa coréen & soins capillaires à Villefranche-sur-Saône",
   description:
-    "Le seul head spa coréen 14 étapes de Villefranche-sur-Saône. Espace 100% féminin sur rendez-vous. Charline, Mounia, Ines & Mallaury. 4,9/5 · 191 avis. Démo Corvio.",
+    "Hair Spa à Villefranche-sur-Saône : head spa coréen Expert Hydro-Scalp, Head Spa Duo, lissages et soins capillaires. Réservation en ligne sur Planity. Démo Corvio.",
 };
 
 export default function RootLayout({

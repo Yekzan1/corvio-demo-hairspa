@@ -2,32 +2,30 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Phone } from "@phosphor-icons/react/dist/ssr";
 import CountUp from "./components/CountUp";
+import DemoWelcomeModal from "./components/DemoWelcomeModal";
 import { KOREAN_STEPS, TEAM, REVIEWS } from "./lib/data";
 
 const PLANITY =
   "https://www.planity.com/hair-spa-head-spa-duo-lissage-et-soins-capillaires-69400-villefranche-sur-saone";
 
-const img = (seed: string, w: number, h: number) =>
-  `https://picsum.photos/seed/${seed}/${w}/${h}`;
-
 const UNIVERS = [
   {
-    seed: "hairspa-korean-ritual",
-    badge: "14 ÉTAPES · DÈS 200€",
+    src: "/hairspa/salon-1.jpg",
+    badge: "EXPERT HYDRO-SCALP · 170€",
     badgeColor: "sable" as const,
     title: "Head Spa Coréen",
     desc: "Le protocole signature en 14 étapes. Du diagnostic du cuir chevelu à la cascade d'eau relaxante.",
   },
   {
-    seed: "hairspa-scalp-massage",
-    badge: "UNIQUE À VILLEFRANCHE · DÈS 200€",
+    src: "/hairspa/salon-2.webp",
+    badge: "HEAD SPA DUO · SUR PLANITY",
     badgeColor: "jade" as const,
     title: "Head Spa Duo",
     desc: "Le soin à deux, côte à côte dans la même pièce. Un moment partagé, une parenthèse hors du temps.",
   },
   {
-    seed: "hairspa-head-spa-water",
-    badge: "DÈS 80€",
+    src: "/hairspa/salon-3.webp",
+    badge: "LISSAGE & SOINS · SUR PLANITY",
     badgeColor: "sable" as const,
     title: "Lissage & Soins",
     desc: "Lissage indien, botox capillaire, cryothérapie, couleur et balayage. La technicité au service de vos cheveux.",
@@ -37,11 +35,12 @@ const UNIVERS = [
 export default function Home() {
   return (
     <>
+      <DemoWelcomeModal />
       {/* HERO */}
       <section className="relative flex min-h-[100dvh] flex-col items-center justify-center overflow-hidden px-6 pb-20 pt-[120px] text-center">
         <Image
-          src={img("hairspa-zen-interior", 1920, 1280)}
-          alt="Intérieur zen du Hair Spa"
+          src="/hairspa/salon-2.webp"
+          alt="Intérieur lumineux du salon Hair Spa à Villefranche-sur-Saône"
           fill
           priority
           unoptimized
@@ -53,7 +52,7 @@ export default function Home() {
         />
         <div className="relative z-10 mx-auto max-w-3xl">
           <span className="inline-block rounded-full border border-jade/40 px-4 py-1.5 font-body text-[11px] font-medium uppercase tracking-[0.25em] text-jade">
-            Villefranche-sur-Saône · 100% féminin · sur RDV
+            Lyon · Villefranche-sur-Saône · Beauté du cheveu
           </span>
           <h1 className="mt-8 font-display text-5xl leading-[1.05] text-blanc md:text-7xl lg:text-8xl">
             Hair Spa.
@@ -61,8 +60,7 @@ export default function Home() {
             Le rituel commence ici.
           </h1>
           <p className="mx-auto mt-7 max-w-xl font-body text-base font-light leading-relaxed text-argent">
-            Head spa coréen, lissage, soins d&apos;exception. Charline, Mounia,
-            Ines et Mallaury — pour vous seule.
+            Head Spa coréen Hydro-Scalp, Head Spa Duo, lissages et soins capillaires. Une expérience pensée pour la beauté du cheveu et la santé du cuir chevelu.
           </p>
           <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
             <Link
@@ -91,7 +89,7 @@ export default function Home() {
         <div className="mx-auto grid max-w-5xl grid-cols-1 divide-y divide-[rgba(184,212,204,0.12)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="px-6 py-12 text-center">
             <p className="font-display text-5xl text-jade">
-              <CountUp end={191} />
+              <CountUp end={204} />
             </p>
             <p className="mt-2 font-body text-[11px] font-medium uppercase tracking-[0.22em] text-argent">
               Avis Planity
@@ -134,7 +132,7 @@ export default function Home() {
               >
                 <div className="relative aspect-[4/3] overflow-hidden">
                   <Image
-                    src={img(u.seed, 800, 600)}
+                    src={u.src}
                     alt={u.title}
                     fill
                     unoptimized
@@ -177,12 +175,10 @@ export default function Home() {
               Le protocole
             </span>
             <h2 className="mt-5 font-display text-3xl text-blanc md:text-4xl">
-              Le Head Spa Coréen : 14 étapes. 1h30. 200€.
+              Le Head Spa Coréen Expert Hydro-Scalp : 14 étapes.
             </h2>
             <p className="mt-5 font-body text-base font-light leading-relaxed text-argent">
-              Un soin pensé comme une cérémonie. Le cuir chevelu est diagnostiqué,
-              purifié, nourri, puis longuement massé. Vous repartez le cuir
-              chevelu apaisé et les cheveux transformés.
+              Un protocole adapté après diagnostic du cuir chevelu : purification, actifs personnalisés, massage relaxant et soin des longueurs. La fiche Planity indique une durée d’environ 1h30 et un tarif de 170€ pour le protocole présenté.
             </p>
             <div className="mt-7 flex flex-wrap gap-2.5">
               {["Détoxifie", "Stimule", "Hydrate", "Relaxe", "Illumine"].map(
@@ -268,7 +264,7 @@ export default function Home() {
               Elles l&apos;ont vécu
             </span>
             <h2 className="mt-5 font-display text-3xl text-blanc md:text-4xl">
-              4,9 sur 191 avis.
+              4,9 sur 204 avis.
             </h2>
           </div>
 
