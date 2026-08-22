@@ -23,7 +23,7 @@ export default function DemoWelcomeModal() {
     try {
       if (window.sessionStorage.getItem(CLE) === "1") return;
     } catch {
-      // La modale reste affichable dans les contextes qui bloquent sessionStorage.
+      // La modale reste affichable si sessionStorage est indisponible.
     }
 
     const minuteur = window.setTimeout(() => setOuverte(true), 220);
@@ -75,7 +75,7 @@ export default function DemoWelcomeModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[170] flex items-center justify-center overflow-y-auto bg-[#09120f]/88 p-3 backdrop-blur-xl sm:p-6"
+      className="fixed inset-0 z-[170] flex items-center justify-center overflow-y-auto bg-[#09120f]/68 p-4 backdrop-blur-md sm:p-6"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) fermer();
@@ -87,69 +87,61 @@ export default function DemoWelcomeModal() {
         aria-modal="true"
         aria-labelledby="hairspa-demo-title"
         aria-describedby="hairspa-demo-description"
-        className="relative my-auto max-h-[calc(100dvh-1.5rem)] w-full max-w-[31rem] overflow-y-auto rounded-[1.5rem] border border-jade/35 bg-[linear-gradient(145deg,#15251f_0%,#0e1814_48%,#0b1511_100%)] text-center text-blanc shadow-[0_30px_90px_rgba(0,0,0,0.7),0_0_50px_rgba(184,212,204,0.14)] sm:rounded-[2rem]"
+        className="relative my-auto w-full max-w-[34rem] overflow-hidden rounded-[1.75rem] border border-[#ddd5c5] border-t-4 border-t-sable bg-[#f6f1e7] text-[#142329] shadow-[0_26px_70px_rgba(0,0,0,0.34)]"
       >
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-[radial-gradient(ellipse_at_top,rgba(184,212,204,0.2),transparent_68%)]" />
-        <div className="pointer-events-none absolute -right-20 top-24 h-48 w-48 rounded-full bg-jade/12 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-16 h-44 w-44 rounded-full bg-sable/10 blur-3xl" />
-
         <button
           ref={fermetureRef}
           type="button"
           onClick={fermer}
           aria-label="Fermer et découvrir la démonstration"
-          className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-jade/25 bg-nuit/35 text-argent transition duration-200 hover:border-jade/60 hover:bg-white/10 hover:text-blanc focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade sm:right-5 sm:top-5"
+          className="absolute right-5 top-5 z-10 flex h-9 w-9 items-center justify-center rounded-full text-[#53605c] transition duration-200 hover:bg-[#e9e2d5] hover:text-[#142329] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142329]"
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d="M18 6 6 18" />
             <path d="m6 6 12 12" />
           </svg>
         </button>
 
-        <div className="relative px-5 pb-5 pt-6 sm:px-8 sm:pb-7 sm:pt-8">
-          <div className="mx-auto flex max-w-[22rem] flex-col items-center">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-jade/30 bg-jade/10 shadow-[0_0_20px_rgba(184,212,204,0.14)]">
-              <span className="font-display text-xl text-jade">H</span>
-            </div>
-            <p className="mt-3 font-display text-2xl leading-none tracking-[0.08em] text-blanc sm:text-[1.9rem]">Hair Spa</p>
-            <p className="mt-1.5 font-body text-[8px] font-medium uppercase tracking-[0.2em] text-sable sm:text-[9px]">Head Spa · Soins capillaires</p>
+        <div className="px-6 pb-8 pt-8 text-center sm:px-10 sm:pb-9 sm:pt-10">
+          <div className="mx-auto flex h-[5.4rem] w-40 flex-col items-center justify-center rounded-full border border-dashed border-[#6b776e]/45 bg-[#ece5d8]/50 sm:h-24 sm:w-44">
+            <span className="font-display text-4xl leading-none text-foret">H</span>
+            <span className="mt-1 font-display text-xl tracking-[0.1em] text-foret">Hair Spa</span>
           </div>
 
-          <div className="mx-auto mt-4 inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-jade/35 bg-jade/[0.08] px-3 py-1.5 font-body text-[8px] font-semibold uppercase tracking-[0.15em] text-jade sm:text-[9px] sm:tracking-[0.18em]">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-jade shadow-[0_0_10px_rgba(184,212,204,0.9)]" />
-            Proposition digitale Corvio
+          <div className="mt-5 inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#c99a84]/55 bg-[#efe4d8] px-4 py-1.5 font-body text-[9px] font-semibold uppercase tracking-[0.2em] text-[#9b553f] sm:text-[10px]">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a85b45]" />
+            Démonstration non contractuelle
           </div>
 
-          <h2 id="hairspa-demo-title" className="mx-auto mt-4 max-w-sm font-display text-[1.6rem] leading-[1.05] text-blanc sm:text-[2rem]">
-            Bienvenue chez <span className="text-jade italic">Hair Spa.</span>
+          <h2 id="hairspa-demo-title" className="mt-5 font-display text-[1.95rem] leading-[1.08] text-[#142329] sm:text-[2.25rem]">
+            Bienvenue sur la démonstration
           </h2>
-          <div className="mx-auto mt-3.5 h-px w-14 bg-gradient-to-r from-transparent via-sable to-transparent" />
 
-          <p id="hairspa-demo-description" className="mx-auto mt-4 max-w-md font-body text-[11px] font-light leading-relaxed text-argent sm:text-[13px]">
-            Cette démonstration non contractuelle présente une direction digitale sur-mesure. Les informations affichées proviennent des supports publics de l&apos;établissement.
+          <p id="hairspa-demo-description" className="mx-auto mt-4 max-w-[28rem] font-body text-[12px] leading-[1.75] text-[#58615d] sm:text-[13px]">
+            À partir de l&apos;audit remis, l&apos;agence <strong className="font-semibold text-[#142329]">Corvio</strong> a conçu cette <strong className="font-semibold text-[#142329]">démonstration non contractuelle</strong> pour présenter une proposition d&apos;expérience digitale sur-mesure pour Hair Spa. Les informations affichées proviennent des supports publics de l&apos;établissement.
           </p>
 
-          <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
+          <div className="mt-7 grid gap-3 sm:grid-cols-2">
             <button
               type="button"
               onClick={fermer}
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-jade px-5 font-body text-[10px] font-semibold uppercase tracking-[0.14em] text-foret shadow-[0_10px_28px_rgba(184,212,204,0.22)] transition duration-200 hover:bg-jade-h active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#142329] px-5 font-body text-[10px] font-semibold uppercase tracking-[0.15em] text-[#f6f1e7] shadow-[0_8px_16px_rgba(20,35,41,0.18)] transition duration-200 hover:bg-[#21383b] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142329]"
             >
-              Découvrir la démo
+              Rester sur la démo
               <span aria-hidden="true">→</span>
             </button>
             <a
               href={SITE_CORVIO}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-jade/30 bg-white/[0.035] px-5 font-body text-[10px] font-medium uppercase tracking-[0.14em] text-blanc transition duration-200 hover:border-jade/60 hover:bg-white/[0.08] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#d5cdbf] bg-transparent px-5 font-body text-[10px] font-semibold uppercase tracking-[0.15em] text-[#142329] transition duration-200 hover:bg-[#eee7da] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#142329]"
             >
-              Découvrir Corvio
+              Site Corvio
               <span aria-hidden="true">↗</span>
             </a>
           </div>
 
-          <p className="mt-3.5 font-body text-[9px] font-light text-argent/60">Maquette interactive · Aucune donnée transmise</p>
+          <p className="mt-5 font-body text-[9px] leading-relaxed text-[#9a9a91]">Maquette interactive · Informations publiques · Aucune donnée transmise</p>
         </div>
       </div>
     </div>
