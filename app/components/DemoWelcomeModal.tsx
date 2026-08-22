@@ -51,14 +51,14 @@ export default function DemoWelcomeModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[170] flex items-center justify-center bg-[#0d1d1a]/90 p-4 backdrop-blur-xl"
+      className="fixed inset-0 z-[170] flex items-end justify-center overflow-y-auto bg-[#0d1d1a]/90 p-4 backdrop-blur-xl sm:items-center"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) close();
       }}
     >
       <div
-        className="relative w-full max-w-lg rounded-[2rem] border border-[#c9a361]/50 bg-[#0d1d1a] p-7 text-center text-[#f6f1e7] shadow-[0_30px_90px_rgba(0,0,0,.65)] sm:p-10"
+        className="relative max-h-[calc(100dvh-2rem)] w-full max-w-lg overflow-y-auto rounded-[2rem] border border-[#c9a361]/50 bg-[#0d1d1a] p-7 text-center text-[#f6f1e7] shadow-[0_30px_90px_rgba(0,0,0,.65)] sm:p-10"
         role="dialog"
         aria-modal="true"
         aria-labelledby="hairspa-demo-title"
@@ -101,7 +101,7 @@ export default function DemoWelcomeModal() {
           </a>
         </div>
 
-        <p className="mt-5 font-body text-[10px] text-[#f6f1e7]/45">Aucune donnée transmise.</p>
+        <p className="mt-5 font-body text-[10px] text-[#f6f1e7]/45">Photos : visuels réels du salon publiés sur sa fiche Planity · Aucune donnée transmise.</p>
       </div>
     </div>
   );
