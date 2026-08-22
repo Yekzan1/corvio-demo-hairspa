@@ -1,84 +1,108 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import Modal from "./Modal";
+import { useCallback, useEffect, useState } from "react";
 
-const CLE = "corvio-hairspa-welcome-dismissed";
-const SITE_CORVIO = "https://corviofr.vercel.app";
+const STORAGE_KEY = "corvio-hairspa-welcome-dismissed";
+const CORVIO_URL = "https://corviofr.vercel.app";
 
 export default function DemoWelcomeModal() {
-  const [ouverte, setOuverte] = useState(false);
+  const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    let dejaVue = false;
+  const close = useCallback(() => {
+    setOpen(false);
     try {
-      dejaVue = window.sessionStorage.getItem(CLE) === "1";
+      window.sessionStorage.setItem(STORAGE_KEY, "1");
     } catch {
-      dejaVue = true;
+      // Le site reste accessible quand sessionStorage est indisponible.
     }
-    if (dejaVue) return;
-
-    try {
-      window.sessionStorage.setItem(CLE, "1");
-    } catch {
-      // Le site reste utilisable si sessionStorage est indisponible.
-    }
-
-    const minuteur = window.setTimeout(() => setOuverte(true), 350);
-    return () => window.clearTimeout(minuteur);
   }, []);
 
+  useEffect(() => {
+    let dismissed = false;
+    try {
+      dismissed = window.sessionStorage.getItem(STORAGE_KEY) === "1";
+    } catch {
+      // La modale reste affichable dans un contexte qui bloque sessionStorage.
+    }
+
+    if (!dismissed) {
+      const id = window.setTimeout(() => setOpen(true), 300);
+      return () => window.clearTimeout(id);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") close();
+    };
+
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [close, open]);
+
+  if (!open) return null;
+
   return (
-    <Modal
-      ouverte={ouverte}
-      onFermer={() => setOuverte(false)}
-      titre="À propos de cette démonstration"
-      labelFermer="Fermer et voir la démonstration"
+    <div
+      className="fixed inset-0 z-[170] flex items-center justify-center bg-[#0d1d1a]/90 p-4 backdrop-blur-xl"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) close();
+      }}
     >
-      <div className="text-center">
-        <div className="mx-auto flex h-[128px] w-[196px] items-center justify-center">
-          <div
-            role="img"
-            aria-label="Logo Hair Spa"
-            className="h-28 w-28 rounded-full border border-[#c9a361]/70 bg-[#ece5d8] bg-[url('/hairspa/logo-hairspa.webp')] bg-[length:auto_170%] bg-center bg-no-repeat shadow-[0_6px_16px_rgba(88,64,24,0.12)]"
-          />
-        </div>
+      <div
+        className="relative w-full max-w-lg rounded-[2rem] border border-[#c9a361]/50 bg-[#0d1d1a] p-7 text-center text-[#f6f1e7] shadow-[0_30px_90px_rgba(0,0,0,.65)] sm:p-10"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hairspa-demo-title"
+      >
+        <button
+          type="button"
+          onClick={close}
+          aria-label="Fermer la modale"
+          className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#f6f1e7]/20 text-[#f6f1e7]/70 transition hover:border-[#f6f1e7]/50 hover:text-[#f6f1e7]"
+        >
+          ×
+        </button>
 
-        <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-[#a85b45]/30 bg-[#a85b45]/10 px-3.5 py-1 font-body text-[11px] font-semibold uppercase tracking-[0.22em] text-[#a85b45]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#a85b45]" />
-          Démonstration non contractuelle
-        </div>
+        <p className="font-display text-2xl font-black uppercase tracking-tight text-[#c9a361]">Hair Spa</p>
+        <p className="mt-2 font-body text-[10px] font-semibold uppercase tracking-[.22em] text-[#f6f1e7]/60">Head Spa · Soins capillaires · Villefranche-sur-Saône</p>
+        <p className="mx-auto mt-6 inline-flex rounded-full border border-[#c9a361]/50 px-4 py-1.5 font-body text-[10px] font-semibold uppercase tracking-[.18em] text-[#d8bd7e]">Démonstration non contractuelle</p>
 
-        <h2 className="mt-4 font-display text-[1.75rem] leading-[1.15] text-[#142329] sm:text-[2rem]">
-          Bienvenue sur la démonstration
-        </h2>
+        <h2 id="hairspa-demo-title" className="mt-5 font-display text-2xl font-black uppercase leading-tight sm:text-3xl">Bienvenue sur la démonstration</h2>
+        <div className="mx-auto my-4 h-px w-16 bg-[#c9a361]" />
 
-        <p className="mx-auto mt-4 max-w-[30rem] font-body text-sm leading-relaxed text-[#64706a]">
-          <strong className="font-semibold text-[#142329]">À partir de l&apos;audit que nous vous avons remis</strong>, l&apos;agence <strong className="font-semibold text-[#a85b45]">Corvio</strong> a conçu cette <strong className="font-semibold text-[#142329]">démonstration non contractuelle</strong> pour présenter une proposition d&apos;expérience digitale sur-mesure pour sublimer le savoir-faire de <strong className="font-semibold text-[#142329]">Hair Spa</strong>. Les informations affichées proviennent des supports publics de l&apos;établissement.
+        <p className="mx-auto max-w-md font-body text-sm leading-relaxed text-[#f6f1e7]/75">
+          À partir de l&apos;audit que nous vous avons remis, l&apos;agence <strong className="text-[#d8bd7e]">Corvio</strong> a conçu cette démonstration non contractuelle pour présenter une proposition d&apos;expérience digitale sur-mesure pour valoriser le savoir-faire de <strong className="text-[#f6f1e7]">Hair Spa</strong>. Les informations affichées proviennent de sources publiques identifiées.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <button
             type="button"
-            onClick={() => setOuverte(false)}
-            className="flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full bg-[#142329] px-6 font-body text-[13px] font-semibold uppercase tracking-[0.08em] text-[#f6f1e7] shadow-md transition-colors hover:bg-[#a85b45]"
+            onClick={close}
+            className="flex-1 rounded-full bg-[#a85b45] px-5 py-3.5 font-body text-sm font-semibold text-[#f6f1e7] transition hover:bg-[#c0785d]"
           >
-            <span>Rester sur la démo</span>
-            <span aria-hidden="true">→</span>
+            Voir la démonstration →
           </button>
           <a
-            href={SITE_CORVIO}
+            href={CORVIO_URL}
             target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-[50px] flex-1 items-center justify-center gap-2 rounded-full border border-[#142329]/20 px-6 font-body text-[12.5px] font-semibold uppercase tracking-[0.07em] text-[#142329] transition-colors hover:border-[#a85b45] hover:text-[#a85b45]"
+            rel="noreferrer"
+            className="flex-1 rounded-full border border-[#f6f1e7]/25 px-5 py-3.5 font-body text-sm font-semibold transition hover:border-[#f6f1e7]/60"
           >
-            <span>Site Corvio</span>
-            <span className="text-xs" aria-hidden="true">↗</span>
+            Site Corvio ↗
           </a>
         </div>
 
-        <p className="mt-5 font-body text-[11px] text-[#64706a]/60">Maquette interactive · Informations publiques · Aucune donnée transmise</p>
+        <p className="mt-5 font-body text-[10px] text-[#f6f1e7]/45">Aucune donnée transmise.</p>
       </div>
-    </Modal>
+    </div>
   );
 }
