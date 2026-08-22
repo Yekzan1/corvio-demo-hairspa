@@ -32,6 +32,17 @@ export default function DemoWelcomeModal() {
   }, []);
 
   useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("corvio:welcome-modal", { detail: { open } }),
+    );
+    return () => {
+      window.dispatchEvent(
+        new CustomEvent("corvio:welcome-modal", { detail: { open: false } }),
+      );
+    };
+  }, [open]);
+
+  useEffect(() => {
     if (!open) return;
 
     const previous = document.body.style.overflow;
@@ -51,7 +62,7 @@ export default function DemoWelcomeModal() {
 
   return (
     <div
-      className="fixed inset-0 z-[170] flex items-end justify-center overflow-y-auto bg-[#0d1d1a]/90 p-4 backdrop-blur-xl sm:items-center"
+      className="fixed inset-0 z-[170] flex items-center justify-center overflow-y-auto bg-[#0d1d1a]/90 p-4 backdrop-blur-xl"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) close();
@@ -79,7 +90,7 @@ export default function DemoWelcomeModal() {
         <div className="mx-auto my-4 h-px w-16 bg-[#c9a361]" />
 
         <p className="mx-auto max-w-md font-body text-sm leading-relaxed text-[#f6f1e7]/75">
-          À partir de l&apos;audit que nous vous avons remis, l&apos;agence <strong className="text-[#d8bd7e]">Corvio</strong> a conçu cette démonstration non contractuelle pour présenter une proposition d&apos;expérience digitale sur-mesure pour valoriser le savoir-faire de <strong className="text-[#f6f1e7]">Hair Spa</strong>. Les informations affichées proviennent de sources publiques identifiées.
+          Cette démonstration a été préparée par <strong className="text-[#d8bd7e]">Corvio</strong> à partir de l&apos;audit partagé. Elle illustre ce que pourrait être l&apos;expérience en ligne de <strong className="text-[#f6f1e7]">Hair Spa</strong>. Les informations affichées proviennent de sources publiques identifiées et les photos sont les visuels réels du salon publiés sur sa fiche Planity.
         </p>
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -100,7 +111,7 @@ export default function DemoWelcomeModal() {
           </a>
         </div>
 
-        <p className="mt-5 font-body text-[10px] text-[#f6f1e7]/45">Photos : visuels réels du salon publiés sur sa fiche Planity · Aucune donnée transmise.</p>
+        <p className="mt-5 font-body text-[10px] text-[#f6f1e7]/45">Maquette de démonstration · Aucune donnée transmise.</p>
       </div>
     </div>
   );

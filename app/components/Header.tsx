@@ -16,6 +16,28 @@ export default function Header() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [welcomeOpen, setWelcomeOpen] = useState(false);
+  const [bannerOpen, setBannerOpen] = useState(true);
+
+  useEffect(() => {
+    const onWelcome = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      const modalOpen = Boolean(detail?.open);
+      setWelcomeOpen(modalOpen);
+      if (modalOpen) setOpen(false);
+    };
+    const onBanner = (event: Event) => {
+      const detail = (event as CustomEvent<{ open?: boolean }>).detail;
+      setBannerOpen(Boolean(detail?.open));
+    };
+
+    window.addEventListener("corvio:welcome-modal", onWelcome);
+    window.addEventListener("corvio:demo-banner", onBanner);
+    return () => {
+      window.removeEventListener("corvio:welcome-modal", onWelcome);
+      window.removeEventListener("corvio:demo-banner", onBanner);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -32,8 +54,10 @@ export default function Header() {
     };
   }, [open]);
 
+  if (welcomeOpen) return null;
+
   return (
-    <header className="fixed inset-x-0 z-50 px-4" style={{ top: "36px" }}>
+    <header className="fixed inset-x-0 z-50 px-4" style={{ top: bannerOpen ? "36px" : "0" }}>
       <div className="mx-auto mt-3 max-w-5xl">
         <nav
           className={`flex items-center justify-between rounded-full border px-5 py-2.5 transition-all duration-500 ${
